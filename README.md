@@ -1,206 +1,134 @@
+# AI-Based Fair Allocation and Skill Gap Analysis (SkillGap AI)
 
-# AI-Based Fair Allocation and Skill Gap Analysis
-
-<p align="center">
-  <b>An Intelligent Internship Allocation Platform Using Skill Matching and the Gale-Shapley Algorithm</b>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python" />
-  <img src="https://img.shields.io/badge/AI-Machine%20Learning-green?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Algorithm-Gale--Shapley-orange?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Status-Development-yellow?style=for-the-badge" />
-</p>
+An MLOps-driven platform that analyzes resumes against job descriptions, identifies skill gaps, generates dependency-ordered learning roadmaps and interview questions, and performs fair, capacity-constrained candidate-to-role allocation with equity auditing.
 
 ---
 
-## 📌 Project Overview
+## Key Features
 
-The **AI-Based Fair Allocation and Skill Gap Analysis** system is an intelligent platform designed to simplify and improve the internship allocation process.
+- **Deterministic Skill-Gap Engine** (`backend/lib/engine.py`, `backend/lib/skills.py`):
+  - Catalogue of **95 technical skills** across **7 weighted categories** (languages `0.30`, frameworks `0.25`, databases `0.15`, cloud & DevOps `0.15`, architecture `0.08`, testing `0.04`, tooling `0.03`).
+  - Longest-alias-first word-boundary matching with span masking, required vs. preferred section weighting, and adjacent partial-credit scoring.
+  - Readiness score combining match (`45%`), technical (`20%`), experience (`15%`), project (`10%`), and keyword coverage (`10%`).
+- **Learning Roadmap & Interview Questions**: Dependency-ordered roadmap with estimated effort and tiered interview questions (`backend/lib/questions.py`, `backend/lib/resources.py`).
+- **Fair Candidate Allocation** (`backend/lib/allocation.py`):
+  - Capacity-constrained maximum-weight bipartite matching via the **Hungarian algorithm** (`_max_weight_bipartite_match`).
+  - Blind identity masking during scoring, minimum-score filtering, and cohort parity auditing using **Jain's Fairness Index**, **Disparate Impact Ratio**, and an envy check.
+- **Full-Stack Web Platform**: FastAPI backend (`backend/server.py`) with MongoDB (automatic persistent local file fallback when MongoDB is unavailable) and a React + TypeScript + Vite frontend (`frontend/`).
 
-The system analyzes student profiles, resumes, technical skills, and internship requirements to recommend suitable internship opportunities.
+---
 
-It uses skill-matching techniques and the **Gale-Shapley Stable Matching Algorithm** to support fair and preference-based allocation between students and internship opportunities.
+## MLOps Layer
 
-The platform also identifies missing skills and provides insights to help students improve their employability.
+| Tool | Purpose | Files |
+| :--- | :--- | :--- |
+| **DVC** | Reproducible 3-stage pipeline (`export_dataset` → `evaluate`, `drift_check`) and parameter tracking | `dvc.yaml`, `dvc.lock`, `params.yaml` |
+| **MLflow** | Experiment tracking (params, metrics, tags, step-series charts, PNG plots, artifacts) and `@mlflow.trace` spans in `skillgap-engine-evaluation` | `mlops/evaluate.py`, `backend/mlflow.db` |
+| **PSI Drift Monitor** | Detects skill-category distribution shift between reference and incoming job descriptions | `mlops/monitor_drift.py`, `data/cloud_heavy_batch.json` |
+| **pytest & flake8** | 20 automated unit, allocation, API, and monitoring tests + static checks | `backend/tests/`, `.github/workflows/ci.yml` |
+| **Prometheus & Grafana** | `/api/health` probe, `/api/metrics` Prometheus endpoint, scrape config, provisioned datasource | `backend/lib/monitoring.py`, `monitoring/` |
+| **Docker & Compose** | Containerized `mongo`, `backend`, `frontend` (nginx), `mlflow`, `prometheus`, `grafana` | `backend/Dockerfile`, `frontend/Dockerfile`, `frontend/nginx.conf`, `docker-compose.yml` |
+| **GitHub Actions** | CI workflow (`backend-tests`, `mlops-pipeline`, `frontend-build`, `docker-images`) + weekly drift workflow | `.github/workflows/ci.yml`, `.github/workflows/drift-monitor.yml` |
 
-## 🎯 Problem Statement
+---
 
-Traditional internship allocation processes often involve manual screening, subjective decisions, and inefficient matching between student capabilities and internship requirements.
+## Quick Start (Local Development)
 
-This project aims to develop an intelligent and fair allocation system that matches students with suitable internships based on their skills, preferences, and eligibility while identifying skill gaps.
-
-## 🎯 Objectives
-
-- Automate the internship allocation process.
-- Analyze student skills using resume information.
-- Match students with suitable internship opportunities.
-- Apply the Gale-Shapley algorithm for stable allocation.
-- Identify missing skills and skill gaps.
-- Improve transparency and fairness in internship selection.
-
-## ✨ Key Features
-
-- **Student Registration:** Students can create accounts and manage their profiles.
-- **Resume Upload:** Upload resumes to extract relevant skills.
-- **Skill Analysis:** Analyze technical and professional skills.
-- **Internship Recommendation:** Recommend internships based on student skills.
-- **Fair Allocation:** Use the Gale-Shapley algorithm for stable matching.
-- **Skill Gap Detection:** Identify missing skills required for internships.
-- **Admin Dashboard:** Allow administrators to manage students and internships.
-- **Allocation Results:** Display internship allocation results.
-
-## 🧠 Algorithm Used
-
-### Gale-Shapley Stable Matching Algorithm
-
-The Gale-Shapley algorithm is a stable matching algorithm used to match two groups based on their preferences.
-
-In this project:
-
-1. Students are matched with internship opportunities.
-2. Students and internships have preference lists.
-3. The algorithm evaluates preferences and proposes matches.
-4. Unmatched students continue proposing to suitable internships.
-5. The process continues until stable matching is achieved or no further valid matches are possible.
-
-**Advantages:**
-- Reduces preference conflicts.
-- Produces stable matching under the defined preference lists.
-- Supports systematic internship allocation.
-- Improves transparency in allocation.
-
-## 📊 Skill Gap Analysis
-
-The skill gap analysis module compares:
-
-- Skills currently possessed by students.
-- Skills required by internship opportunities.
-
-It identifies:
-
-- Matched skills.
-- Missing skills.
-- Skill improvement areas.
-- Recommended learning priorities.
-
-## 🛠️ Technology Stack
-
-### Frontend
-- HTML
-- CSS
-- JavaScript
-- React (if implemented)
-
-### Backend
-- Python
-- Flask / FastAPI (as implemented)
-
-### Database
-- MongoDB / MySQL / SQLite (as implemented)
-
-### Algorithms and Techniques
-- Gale-Shapley Stable Matching Algorithm
-- Resume Skill Extraction
-- Skill Matching
-- Skill Gap Analysis
-
-## ⚙️ System Workflow
-
-1. Student registers and logs in.
-2. Student completes their profile.
-3. Student uploads their resume.
-4. The system extracts student skills.
-5. Admin adds internship opportunities and requirements.
-6. The system compares student skills with internship requirements.
-7. Skill gaps are identified.
-8. Preference lists are generated.
-9. Gale-Shapley algorithm performs stable allocation.
-10. Students view their allocation results.
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Python 3.x
-- Node.js (if using React)
-- Git
-- Required database
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/shrishailhiremath2006/AI-Based-Fair-Allocation-and-Skill-Gap-Analysis.git
+### 1. Install Python dependencies
+```powershell
+python -m pip install -r backend/requirements.txt -r mlops/requirements.txt
 ```
 
-### 2. Navigate to the Project
+### 2. Run the Backend API (Terminal 1)
+```powershell
+cd backend
+uvicorn server:app --reload --host 0.0.0.0 --port 8001
+```
+- Health: `http://127.0.0.1:8001/api/health`
+- Prometheus metrics: `http://127.0.0.1:8001/api/metrics`
+- Swagger docs: `http://127.0.0.1:8001/docs`
 
-```bash
-cd AI-Based-Fair-Allocation-and-Skill-Gap-Analysis
+### 3. Run the Frontend (Terminal 2)
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+- App: `http://localhost:5173`
+
+### 4. Run Automated Tests (Terminal 3, with backend running)
+```powershell
+cd backend
+pytest -v
 ```
 
-### 3. Install Dependencies
+---
 
-```bash
-pip install -r requirements.txt
+## MLOps Commands
+
+Run from the **project root**:
+
+```powershell
+# Visualize and reproduce the DVC pipeline
+dvc dag
+dvc repro
+
+# Test data drift on the simulated cloud-heavy batch
+python mlops/monitor_drift.py --current data/cloud_heavy_batch.json --output reports/drift_cloud_heavy.json
+
+# Run evaluation with quality-gate check (example: failing gate test)
+cd backend
+python ..\mlops\evaluate.py --fairness-mode balanced_parity --min-score 85 --no-fail
 ```
 
-### 4. Run the Application
-
-Use the appropriate command for your backend:
-
-```bash
-python app.py
+### Launch MLflow UI
+```powershell
+cd backend
+mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
 ```
+Open `http://127.0.0.1:5000`:
+- **`GenAI` → `skillgap-engine-evaluation` → `Traces`**: 9-span pipeline execution traces.
+- **`Model training` → `skillgap-engine-evaluation` → `Runs`**: run comparison, `Model metrics` line charts, and `Artifacts/plots/` PNG charts.
 
-If your application uses a different entry-point file, replace `app.py` with its actual filename.
+### Run the Full Stack with Docker Compose
+*(Requires Docker Desktop)*
+```powershell
+docker compose up --build
+```
+Services: Frontend (`:3000`), Backend (`:8001`), MLflow (`:5000`), Prometheus (`:9090`), Grafana (`:3001`), MongoDB (internal).
 
-## 📁 Project Structure
+---
+
+## Project Structure
 
 ```text
-AI-Based-Fair-Allocation-and-Skill-Gap-Analysis/
-│
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
-│
+.
 ├── backend/
-│   ├── app.py
+│   ├── lib/            # engine, skills, allocation, monitoring, db, auth
+│   ├── models/         # Pydantic schemas
+│   ├── routers/        # auth, skillgap, allocation
+│   ├── tests/          # 20 pytest tests (engine, allocation, API, monitoring)
+│   ├── Dockerfile
 │   ├── requirements.txt
-│   └── modules/
-│
-├── uploads/
-├── screenshots/
-├── README.md
-└── .gitignore
+│   ├── seed.py
+│   └── server.py
+├── frontend/           # React + TypeScript + Vite + Tailwind + nginx
+├── mlops/              # export_dataset.py, evaluate.py, monitor_drift.py
+├── monitoring/         # Prometheus config & Grafana datasource provisioning
+├── .github/workflows/  # ci.yml & drift-monitor.yml
+├── data/               # Exported demo dataset & cloud_heavy_batch.json
+├── metrics/            # DVC-tracked metrics/metrics.json
+├── reports/            # evaluation_details.json, drift reports, plots/
+├── dvc.yaml
+├── dvc.lock
+├── params.yaml
+├── docker-compose.yml
+└── Makefile
 ```
-
-*Update this structure according to your actual project folders and files.*
-
-## 🔮 Future Enhancements
-
-- Advanced machine learning-based skill extraction.
-- Personalized learning recommendations.
-- Integration with real internship platforms.
-- Advanced analytics for administrators.
-- Automated resume evaluation.
-- Improved allocation based on multiple eligibility criteria.
-
-## 👨‍💻 Author
-
-**Shrishail Hiremath**
-
-B.E. Computer Science and Engineering (AIML)  
-New Horizon College of Engineering, Bengaluru
-
-- GitHub: https://github.com/shrishailhiremath2006
-- Project Repository: https://github.com/shrishailhiremath2006/AI-Based-Fair-Allocation-and-Skill-Gap-Analysis
 
 ---
 
-<p align="center">
-  <b>AI-Based Fair Allocation and Skill Gap Analysis</b>
-  <br>
-  Making Internship Allocation Smarter, Fairer and More Transparent.
-</p>
+## Author
+
+**Shrishail Hiremath** (1NH25AI415) & **Jayanth M Arkachari** (1NH25AI402)  
+Dept. of Artificial Intelligence & Machine Learning, New Horizon College of Engineering, Bengaluru

@@ -1,0 +1,27 @@
+{
+  "reference_file": "C:\\Users\\Shrishail Hiremath\\Downloads\\AI-Based-Fair-Allocation-and-Skill-Gap-Analysis-main\\AI-Based-Fair-Allocation-and-Skill-Gap-Analysis-main\\data\\job_descriptions.json",
+  "current_file": "C:\\Users\\Shrishail Hiremath\\Downloads\\AI-Based-Fair-Allocation-and-Skill-Gap-Analysis-main\\AI-Based-Fair-Allocation-and-Skill-Gap-Analysis-main\\data\\job_descriptions.json",
+  "reference_count": 5,
+  "current_count": 5,
+  "psi": 0.0,
+  "psi_threshold": 0.25,
+  "drift_detected": false,
+  "reference_distribution": {
+    "language": 0.1757,
+    "framework": 0.1892,
+    "database": 0.0541,
+    "cloud_devops": 0.2568,
+    "architecture": 0.2162,
+    "testing": 0.0676,
+    "tooling": 0.0405
+  },
+  "current_distribution": {
+    "language": 0.1757,
+    "framework": 0.1892,
+    "database": 0.0541,
+    "cloud_devops": 0.2568,
+    "architecture": 0.2162,
+    "testing": 0.0676,
+    "tooling": 0.0405
+  }
+}

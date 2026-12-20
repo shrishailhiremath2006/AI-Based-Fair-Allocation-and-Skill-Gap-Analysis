@@ -1,0 +1,4 @@
+Associate Software Developer.
+Built REST APIs with Java, Spring Boot and MySQL. Wrote SQL queries and stored procedures.
+Frontend work in HTML, CSS, JavaScript and Bootstrap. Version control with Git, builds with Maven.
+Wrote unit tests, worked in an Agile/Scrum team. 2 years experience.

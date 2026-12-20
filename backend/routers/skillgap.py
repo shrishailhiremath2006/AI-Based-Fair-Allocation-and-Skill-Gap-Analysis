@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from lib.auth import current_user
 from lib.db import db
 from lib.engine import analyze, extract_skills
+from lib.monitoring import record_analysis
 from lib.progress import recompute_user_analyses, record_progress
 from lib.skills import CATEGORY_LABELS, SKILLS, all_skills_grouped, category_of, label_of
 from models.schemas import (
@@ -240,6 +241,7 @@ async def create_analysis(payload: AnalyzeRequest, user: dict = Depends(current_
         **{k: v for k, v in result.items()},
     )
     await db.analyses.insert_one(analysis.model_dump())
+    record_analysis()
     await _record_progress(user, "analysis_created")
     return analysis
 

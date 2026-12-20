@@ -1,0 +1,13 @@
+{
+  "profile_skills": 13,
+  "avg_match_score": 51.2,
+  "avg_readiness": 55.4,
+  "min_match_score": 15,
+  "max_match_score": 80,
+  "avg_latency_ms": 2.049,
+  "max_latency_ms": 3.423,
+  "allocated_candidates": 4,
+  "jains_index": 0.992,
+  "disparate_impact": 1.0,
+  "avg_allocation_match": 87.2
+}

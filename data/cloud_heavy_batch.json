@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Senior Platform Engineer",
+    "company": "CloudScale Inc",
+    "jd_text": "AWS, GCP, Azure, Docker, Kubernetes, Terraform, Ansible, Jenkins, CI/CD, Linux, Prometheus, Grafana, serverless."
+  },
+  {
+    "title": "Site Reliability Engineer",
+    "company": "InfraWorks",
+    "jd_text": "Kubernetes, Docker, Terraform, Prometheus, Grafana, Linux, AWS, CI/CD, Ansible, Jenkins."
+  },
+  {
+    "title": "Cloud DevOps Specialist",
+    "company": "NetCore Cloud",
+    "jd_text": "Terraform, AWS, Azure, Docker, Kubernetes, CI/CD, Prometheus, Grafana, Linux, Jenkins."
+  }
+]

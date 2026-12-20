@@ -61,13 +61,16 @@ async def get_status_checks():
 from routers.auth import router as auth_router
 from routers.skillgap import router as skillgap_router
 from routers.allocation import router as allocation_router
+from lib.monitoring import MetricsMiddleware, router as monitoring_router
 
 api_router.include_router(auth_router)
 api_router.include_router(skillgap_router)
 api_router.include_router(allocation_router)
+api_router.include_router(monitoring_router)
 
 # Include the router in the main app
 app.include_router(api_router)
+app.add_middleware(MetricsMiddleware)
 
 # Secure CORS configuration: explicit origins required when allow_credentials=True
 configured_origins = [o.strip() for o in os.environ.get('CORS_ORIGINS', '').split(',') if o.strip()]

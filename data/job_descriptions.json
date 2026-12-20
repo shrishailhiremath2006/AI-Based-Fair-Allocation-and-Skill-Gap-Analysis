@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Associate Software Developer",
+    "company": "Infosys",
+    "jd_text": "We are hiring an Associate Software Developer with 2+ years experience.\nRequirements: Java, Spring Boot, Hibernate, JPA, Microservices, Docker, AWS, Kafka, SQL, REST API, JUnit.\nNice to have: Maven, Git, Agile."
+  },
+  {
+    "title": "Backend Engineer (Java)",
+    "company": "Zeta Payments",
+    "jd_text": "3+ years building backend services. Must have: Java, Spring Boot, Spring Security, Microservices,\nREST API, PostgreSQL, Redis, Docker, Kubernetes, Kafka, JUnit, Mockito, CI/CD, Linux.\nExposure to system design and caching strategies is a plus."
+  },
+  {
+    "title": "Cloud Native Engineer",
+    "company": "Enterprise SaaS Co",
+    "jd_text": "Looking for 4+ years experience with AWS, Docker, Kubernetes, Terraform, Jenkins, CI/CD,\nLinux, Python, Bash, Prometheus, Microservices and serverless architecture. SQL knowledge required."
+  },
+  {
+    "title": "Full Stack Developer",
+    "company": "Nexturn Labs",
+    "jd_text": "Requirements: Java, Spring Boot, REST API, MySQL, React, JavaScript, TypeScript, HTML, CSS,\nGit, Docker, JUnit, Agile. Bonus: Microservices, AWS."
+  },
+  {
+    "title": "Java Microservices Developer",
+    "company": "HCL",
+    "jd_text": "5+ years. Java, Spring Boot, Hibernate, JPA, Microservices, Kafka, RabbitMQ, Docker,\nKubernetes, AWS, Oracle DB, SQL, REST API, design patterns, system design, JUnit."
+  }
+]

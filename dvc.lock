@@ -1,0 +1,107 @@
+schema: '2.0'
+stages:
+  export_dataset:
+    cmd: python mlops/export_dataset.py
+    deps:
+    - path: backend/lib/allocation.py
+      hash: md5
+      md5: b4d32fc808025555a68499ba415d298d
+      size: 18943
+    - path: backend/seed.py
+      hash: md5
+      md5: 1afbd99ac5121ba095f77aee4a442310
+      size: 4625
+    - path: mlops/export_dataset.py
+      hash: md5
+      md5: fa449b50230d2623cc5be6d432c83fa5
+      size: 1056
+    outs:
+    - path: data/allocation_sample.json
+      hash: md5
+      md5: a765b44cd06d8b8782ee21df05c15f30
+      size: 2513
+    - path: data/job_descriptions.json
+      hash: md5
+      md5: b47c31ed77a91e8e262db8be14a41188
+      size: 1475
+    - path: data/resume.txt
+      hash: md5
+      md5: f25df3a07f21f39d847d7a6852fb6c28
+      size: 291
+  evaluate:
+    cmd: python mlops/evaluate.py
+    deps:
+    - path: backend/lib/allocation.py
+      hash: md5
+      md5: b4d32fc808025555a68499ba415d298d
+      size: 18943
+    - path: backend/lib/engine.py
+      hash: md5
+      md5: 6b8e893c27591c70d1d5de26887b2db8
+      size: 7723
+    - path: backend/lib/skills.py
+      hash: md5
+      md5: d0d6a6becd01d956c78f6e39d1c64bf4
+      size: 11012
+    - path: data/allocation_sample.json
+      hash: md5
+      md5: a765b44cd06d8b8782ee21df05c15f30
+      size: 2513
+    - path: data/job_descriptions.json
+      hash: md5
+      md5: b47c31ed77a91e8e262db8be14a41188
+      size: 1475
+    - path: data/resume.txt
+      hash: md5
+      md5: f25df3a07f21f39d847d7a6852fb6c28
+      size: 291
+    - path: mlops/evaluate.py
+      hash: md5
+      md5: d44f8f8ac54c7a34d1054af999f94b99
+      size: 15447
+    params:
+      params.yaml:
+        allocation:
+          fairness_mode: balanced_parity
+          blind_mode: true
+          min_score: 25
+        experience_years: 2
+        quality_gates:
+          min_avg_match: 40.0
+          min_jains_index: 0.9
+          min_disparate_impact: 0.8
+          max_latency_ms: 50.0
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: d65f35c6c561d73358cc6c2785a85d05
+      size: 306
+    - path: reports/evaluation_details.json
+      hash: md5
+      md5: 1b976b9f5f5d37b65b815b748b1b9581
+      size: 3373
+    - path: reports/plots
+      hash: md5
+      md5: 2b5cf94116b43f1d77e5e710408a88f1.dir
+      size: 110217
+      nfiles: 2
+  drift_check:
+    cmd: python mlops/monitor_drift.py
+    deps:
+    - path: data/job_descriptions.json
+      hash: md5
+      md5: b47c31ed77a91e8e262db8be14a41188
+      size: 1475
+    - path: mlops/monitor_drift.py
+      hash: md5
+      md5: 7e6c80eb552065779ce9397e79a8d96f
+      size: 3182
+    params:
+      params.yaml:
+        drift:
+          psi_threshold: 0.25
+    outs:
+    - path: reports/drift_report.json
+      hash: md5
+      md5: 046105519d48126455f653afa4b6f8a2
+      size: 956

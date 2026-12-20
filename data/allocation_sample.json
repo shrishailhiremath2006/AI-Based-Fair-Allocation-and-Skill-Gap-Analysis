@@ -1,0 +1,79 @@
+{
+  "blind_mode": true,
+  "fairness_mode": "balanced_parity",
+  "min_score": 25,
+  "candidates": [
+    {
+      "id": "c1",
+      "name": "Aarav Sharma",
+      "group": "Cohort A",
+      "experience_years": 3,
+      "resume_text": "Backend Engineer proficient in Java, Spring Boot, Microservices, PostgreSQL, Docker, AWS, and REST API."
+    },
+    {
+      "id": "c2",
+      "name": "Priya Nair",
+      "group": "Cohort B",
+      "experience_years": 2,
+      "resume_text": "Full Stack Developer skilled in Python, FastAPI, React, TypeScript, PostgreSQL, Docker, and Git."
+    },
+    {
+      "id": "c3",
+      "name": "Rohan Verma",
+      "group": "Cohort A",
+      "experience_years": 4,
+      "resume_text": "Cloud DevOps Engineer with AWS, Kubernetes, Docker, Terraform, CI/CD, Linux, Python, and Prometheus."
+    },
+    {
+      "id": "c4",
+      "name": "Ananya Iyer",
+      "group": "Cohort B",
+      "experience_years": 2,
+      "resume_text": "AI Engineer experienced in Python, LangChain, Vector Databases, PyTorch, FastAPI, and RAG."
+    },
+    {
+      "id": "c5",
+      "name": "Kabir Mehta",
+      "group": "Cohort A",
+      "experience_years": 1,
+      "resume_text": "Frontend Developer skilled in HTML, CSS, JavaScript, React, Tailwind CSS, and Jest."
+    },
+    {
+      "id": "c6",
+      "name": "Meera Reddy",
+      "group": "Cohort B",
+      "experience_years": 3,
+      "resume_text": "Software Engineer experienced in Java, Spring Boot, SQL, MySQL, JUnit, and Git."
+    }
+  ],
+  "roles": [
+    {
+      "id": "r1",
+      "title": "AI / RAG Systems Engineer",
+      "company": "NeuralStack Labs",
+      "slots": 1,
+      "jd_text": "Requirements: Python, FastAPI, LangChain, Vector Databases, RAG, Docker. Nice to have: Kubernetes."
+    },
+    {
+      "id": "r2",
+      "title": "Java Backend Developer",
+      "company": "FinCore Systems",
+      "slots": 1,
+      "jd_text": "Requirements: Java, Spring Boot, SQL, REST API, Docker, JUnit. Nice to have: AWS, Microservices."
+    },
+    {
+      "id": "r3",
+      "title": "Cloud DevOps Lead",
+      "company": "SkyScale Cloud",
+      "slots": 1,
+      "jd_text": "Requirements: AWS, Docker, Kubernetes, Terraform, CI/CD, Linux, Prometheus."
+    },
+    {
+      "id": "r4",
+      "title": "Full Stack Product Engineer",
+      "company": "Vertex Web",
+      "slots": 1,
+      "jd_text": "Requirements: React, TypeScript, JavaScript, Python, FastAPI, PostgreSQL."
+    }
+  ]
+}

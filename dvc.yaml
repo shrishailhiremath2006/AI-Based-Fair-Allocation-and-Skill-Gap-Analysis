@@ -1,0 +1,43 @@
+stages:
+  export_dataset:
+    cmd: python mlops/export_dataset.py
+    deps:
+      - mlops/export_dataset.py
+      - backend/seed.py
+      - backend/lib/allocation.py
+    outs:
+      - data/resume.txt
+      - data/job_descriptions.json
+      - data/allocation_sample.json
+
+  evaluate:
+    cmd: python mlops/evaluate.py
+    deps:
+      - mlops/evaluate.py
+      - data/resume.txt
+      - data/job_descriptions.json
+      - data/allocation_sample.json
+      - backend/lib/engine.py
+      - backend/lib/skills.py
+      - backend/lib/allocation.py
+    params:
+      - experience_years
+      - allocation
+      - quality_gates
+    outs:
+      - reports/evaluation_details.json
+      - reports/plots
+    metrics:
+      - metrics/metrics.json:
+          cache: false
+
+  drift_check:
+    cmd: python mlops/monitor_drift.py
+    deps:
+      - mlops/monitor_drift.py
+      - data/job_descriptions.json
+    params:
+      - drift
+    metrics:
+      - reports/drift_report.json:
+          cache: false

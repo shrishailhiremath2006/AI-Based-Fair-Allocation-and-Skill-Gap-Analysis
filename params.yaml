@@ -1,0 +1,13 @@
+# Parameters consumed by mlops/evaluate.py and tracked by DVC.
+experience_years: 2
+allocation:
+  fairness_mode: balanced_parity  # balanced_parity | strict_merit
+  blind_mode: true
+  min_score: 25
+quality_gates:
+  min_avg_match: 40.0
+  min_jains_index: 0.90
+  min_disparate_impact: 0.80
+  max_latency_ms: 50.0
+drift:
+  psi_threshold: 0.25

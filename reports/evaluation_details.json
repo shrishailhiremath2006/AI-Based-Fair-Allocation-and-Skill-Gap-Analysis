@@ -1,0 +1,129 @@
+{
+  "engine_version": "d9ed2c3e56af",
+  "parameters": {
+    "experience_years": 2,
+    "allocation": {
+      "fairness_mode": "balanced_parity",
+      "blind_mode": true,
+      "min_score": 25
+    }
+  },
+  "metrics": {
+    "profile_skills": 13,
+    "avg_match_score": 51.2,
+    "avg_readiness": 55.4,
+    "min_match_score": 15,
+    "max_match_score": 80,
+    "avg_latency_ms": 2.049,
+    "max_latency_ms": 3.423,
+    "allocated_candidates": 4,
+    "jains_index": 0.992,
+    "disparate_impact": 1.0,
+    "avg_allocation_match": 87.2
+  },
+  "quality_gates": {
+    "min_avg_match": 40.0,
+    "min_jains_index": 0.9,
+    "min_disparate_impact": 0.8,
+    "max_latency_ms": 50.0
+  },
+  "quality_gates_passed": true,
+  "gate_failures": [],
+  "roles": [
+    {
+      "title": "Associate Software Developer",
+      "match_score": 64,
+      "readiness": 70,
+      "verdict": "READY WITH IMPROVEMENT",
+      "strong": 7,
+      "partial": 3,
+      "missing": 4,
+      "roadmap_days": 48,
+      "questions": 48,
+      "latency_ms": 3.423,
+      "company": "Infosys"
+    },
+    {
+      "title": "Backend Engineer (Java)",
+      "match_score": 45,
+      "readiness": 53,
+      "verdict": "SIGNIFICANT SKILL GAP",
+      "strong": 3,
+      "partial": 4,
+      "missing": 9,
+      "roadmap_days": 48,
+      "questions": 38,
+      "latency_ms": 1.785,
+      "company": "Zeta Payments"
+    },
+    {
+      "title": "Cloud Native Engineer",
+      "match_score": 15,
+      "readiness": 25,
+      "verdict": "SIGNIFICANT SKILL GAP",
+      "strong": 1,
+      "partial": 1,
+      "missing": 11,
+      "roadmap_days": 59,
+      "questions": 29,
+      "latency_ms": 1.763,
+      "company": "Enterprise SaaS Co"
+    },
+    {
+      "title": "Full Stack Developer",
+      "match_score": 80,
+      "readiness": 79,
+      "verdict": "READY WITH IMPROVEMENT",
+      "strong": 9,
+      "partial": 4,
+      "missing": 2,
+      "roadmap_days": 54,
+      "questions": 46,
+      "latency_ms": 1.895,
+      "company": "Nexturn Labs"
+    },
+    {
+      "title": "Java Microservices Developer",
+      "match_score": 52,
+      "readiness": 50,
+      "verdict": "SIGNIFICANT SKILL GAP",
+      "strong": 4,
+      "partial": 4,
+      "missing": 8,
+      "roadmap_days": 59,
+      "questions": 50,
+      "latency_ms": 1.38,
+      "company": "HCL"
+    }
+  ],
+  "fairness_metrics": {
+    "blind_mode": true,
+    "fairness_mode": "balanced_parity",
+    "parity_adjusted": false,
+    "jains_fairness_index": 0.992,
+    "average_match_score": 87.2,
+    "allocation_rate": 66.7,
+    "disparate_impact_ratio": 1.0,
+    "parity_status": "FAIR_PARITY",
+    "envy_free": true,
+    "envy_count": 0,
+    "group_stats": [
+      {
+        "group": "Cohort A",
+        "pool_count": 3,
+        "allocated_count": 2,
+        "selection_rate": 66.7,
+        "average_match_score": 93.5
+      },
+      {
+        "group": "Cohort B",
+        "pool_count": 3,
+        "allocated_count": 2,
+        "selection_rate": 66.7,
+        "average_match_score": 81.0
+      }
+    ],
+    "audit_summary": "Allocated 4 of 6 candidates across 4 available slots (avg match 87.2%, Jain's Fairness Index 0.992). Blind scoring hid candidate identities during evaluation."
+  },
+  "trace_id": "tr-c433e3f303a0cfc8bee507330f03f044"
+}

@@ -1,0 +1,4 @@
+mlflow>=3.8.0
+dvc>=3.50.0
+PyYAML>=6.0
+matplotlib>=3.8.0

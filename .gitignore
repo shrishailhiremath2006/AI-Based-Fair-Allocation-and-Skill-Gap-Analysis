@@ -101,3 +101,12 @@ frontend/public/skillgap-ai.zip
 .data/
 *.log
 *.env
+
+# MLOps local runtime artifacts
+mlflow.db
+backend/mlflow.db
+mlruns/
+backend/mlruns/
+.dvc/cache/
+.dvc/tmp/
+
